@@ -211,7 +211,7 @@ function submissionContracts(result, expectedImage) {
   assert.ok(!JSON.stringify(result.calls).includes('intake-not-a-bug-id'));
 }
 
-test('report with validated screenshot and consent reaches thank-you', { timeout: 60_000 }, async t => {
+test('verified report with screenshot and consent opens a test question from thank-you', { timeout: 60_000 }, async t => {
   const host = await fixture(t, 'submission');
   await fillReport(host.page);
   // Same journey: a file claiming PNG with invalid bytes must fail before HTTP.
@@ -222,6 +222,10 @@ test('report with validated screenshot and consent reaches thank-you', { timeout
   await fillReport(host.page);
   await submit(host.page);
   await host.page.getByText(/Email updates are enabled/).waitFor();
+  await host.page.getByRole('button', { name: 'Check for questions' }).click();
+  await host.page.getByText('Which checkout step failed?', { exact: true }).waitFor();
+  await host.page.getByText('Answer the test question below').waitFor();
+  assert.equal(await host.page.getByRole('button', { name: `View Bug ${bugId}` }).count(), 0);
   submissionContracts(await host.finish(), await readFile(join(root, 'test/fixtures/screenshots/pixel.png')));
 });
 
@@ -331,6 +335,8 @@ for (const scenario of ['accepted_malformed', 'accepted_empty', 'subscription_em
     if (scenario === 'accepted_malformed') assert.equal(await response.text(), 'null');
     if (scenario === 'accepted_empty') assert.equal(await response.text(), '');
     await host.page.getByRole('heading', { name: 'Thanks for submitting this bug' }).waitFor();
+    assert.equal(await host.page.getByRole('button', { name: 'Check for questions' }).count(), 0);
+    assert.equal(await host.page.getByText(/couldn’t verify your account/).count(), scenario === 'subscription_empty' ? 1 : 0);
     await host.page.getByRole('alert').filter({ hasText: 'Your bug is saved, but email updates could not be enabled.' }).waitFor();
     await host.page.clock.runFor(2_000);
     const result = await host.finish();

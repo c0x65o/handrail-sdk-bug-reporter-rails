@@ -87,6 +87,7 @@ test('mounted Rails empty subscription preserves accepted parent and warns with 
     notification: { notifyOnResolution: true } });
   assert.equal(result.status, 'submitted');
   assert.equal(result.bugId, 'bug-canonical.123');
+  assert.equal(result.reporterVerified, false);
   assert.equal(result.notificationSubscription, null);
   assert.ok(result.notificationWarning);
   const calls = rails.audit().filter(row => row.kind === 'http');

@@ -75,7 +75,11 @@ class WorkflowHTTP
       end
       status = 201
       # An unrelated intake identifier must never become a child-route bug ID.
-      { :bug_id => BUG_ID, :id => "intake-not-a-bug-id" }
+      intake = { :bug_id => BUG_ID, :id => "intake-not-a-bug-id" }
+      if @scenario == "submission" || @scenario == "subscription_empty"
+        intake[:reporter_identity] = { :verification_result => @scenario == "submission" }
+      end
+      intake
     when ["POST", ROOT + "/bugs/#{BUG_ID}/subscription"]
       raise "Subscription preceded acceptance" unless @submitted
       return { :status => 204, :body => nil, :headers => {} } if @scenario == "subscription_empty"
@@ -107,6 +111,10 @@ class WorkflowHTTP
       more = paged && !query["cursor"]
       bugs = if paged
         [bug(query["cursor"] ? "bug-page.2" : BUG_ID)]
+      elsif @submitted && @scenario == "submission"
+        [bug.merge(:reporter_question_test => true, :information_request => {
+          :id => "rfi-1", :question => "Which checkout step failed?", :options => [],
+          :allows_written_answer => true, :response_allowed => true, :asked_at => TIME })]
       elsif @submitted || @archived
         [bug]
       else

@@ -1,13 +1,13 @@
 {
   "package": "@handrail/bug-reporter",
-  "version": "0.6.3",
-  "commit": "d61913c7ee5d268b28f165c7440f1281ef0091b3",
-  "ref": "commit:d61913c7ee5d268b28f165c7440f1281ef0091b3",
+  "version": "0.6.4",
+  "commit": "af5cf39df868b6e72944f01b75093ac3fc4179f3",
+  "ref": "commit:af5cf39df868b6e72944f01b75093ac3fc4179f3",
   "sourceSha256": {
     "src/identity.ts": "e92ea96c110647ab3cd2b3995899641a1f37688f70c74e879e21bbd018f65e71",
     "src/severity.ts": "c936e4fd9ff46bfd4a7e4c92eb704de0bbbc8924cc7e7e5386c112af0d6b37dd",
-    "src/reporter.ts": "29e9e49e4b4dc08332fd8c32c11ab009d888b6551a08366b0e93c44ad9f2ff3c",
+    "src/reporter.ts": "631ff29edcb345ebcd85db35ed06d8d0b28549905081d57485d42527bc1f3323",
     "src/react.ts": "0e80740a1e2f4901776ea1a22c790f5d50cd6358ab0e8be57b6c4053ccc69d1d",
-    "src/react-ui.tsx": "1076b8ffea3d1785ca68c51516b9147fb2864f92744ad577f65943b43565bf9c"
+    "src/react-ui.tsx": "ce547dd20c0f6bdbedcf7e6e1aba9e52632449d9509b6d50f568cf2bf07d38c8"
   }
 }

@@ -75,7 +75,7 @@ try {
   }
   assert.deepEqual(errors, []);
   const identity = await page.evaluate(() => HandrailBugReporter.identity);
-  assert.equal(identity.reporter_sdk_commit, 'd61913c7ee5d268b28f165c7440f1281ef0091b3');
+  assert.equal(identity.reporter_sdk_commit, 'af5cf39df868b6e72944f01b75093ac3fc4179f3');
   const logout = await page.evaluate(async () => {
     const state = await (await fetch('/fixture-session', { credentials: 'same-origin' })).json();
     const response = await fetch('/fixture-session', { method: 'POST', credentials: 'same-origin',
