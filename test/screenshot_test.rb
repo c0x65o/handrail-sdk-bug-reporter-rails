@@ -12,6 +12,17 @@ class ScreenshotTest < ScaffoldTestCase
   JPEG = File.binread(File.join(ROOT, "test/fixtures/screenshots/pixel.jpg")).freeze
   WIRE_FIELDS = %w[screenshot_base64 screenshot_filename screenshot_mime_type].freeze
 
+  def test_multiple_files_with_zip
+    zip = { :filename => "logs.zip", :mime_type => "application/zip", :data => "PK\x05\x06" + "\x00" * 18 }
+    files = [{ :data => PNG }] * 7 + [zip]
+    result = payload({ :attachments => files }, :allow_screenshots => true).to_h
+    assert_equal 8, result["attachments"].size
+    assert_equal "data:application/zip;base64," + Base64.strict_encode64(zip[:data]), result["attachments"].last["data_url"]
+    assert_raises(Payload::Error) { payload(:attachments => files) }
+    assert_raises(Payload::Error) { payload({ :attachments => files, :screenshot => { :data => JPEG } }, :allow_screenshots => true) }
+    assert_raises(Payload::Error) { payload({ :attachments => [zip.merge(:data => PNG)] }, :allow_screenshots => true) }
+  end
+
   class ReadSpy
     attr_reader :requests, :returned
 

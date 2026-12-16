@@ -6,8 +6,8 @@
     "provenance": "source_snapshot",
     "commit": null,
     "ref": null,
-    "base_commit": "bc7dcc0d46bb2317e94380fd5167e8fa52f577b6",
-    "base_ref": "commit:bc7dcc0d46bb2317e94380fd5167e8fa52f577b6"
+    "base_commit": "976446ae1af309dd35ee16b6dc2125a55dd78cad",
+    "base_ref": "commit:976446ae1af309dd35ee16b6dc2125a55dd78cad"
   },
   "bundled_js": {
     "package": "@handrail/bug-reporter",
@@ -32,7 +32,7 @@
     "lib/handrail/bug_reporter/history.rb": "60b405589d1bacb963dc81e893a654eb61e352ca27ede9160e7736a30d097f86",
     "lib/handrail/bug_reporter/identity.rb": "2eba9374faeb544c3f2c7c73907b60f6d23ea46ecfcd94f9749f6328e29f753c",
     "lib/handrail/bug_reporter/notification.rb": "652b5a365fc685333c88dc9a0608e2e90e19a79a304d7a30af9292d0de86b854",
-    "lib/handrail/bug_reporter/payload.rb": "7a07de96beb4945720d71d2f6ffe1f81977bb2b4afea0107c84ed3051abcd5a5",
+    "lib/handrail/bug_reporter/payload.rb": "480fb770e6c5f60c325b8bbb9b6c6aca871d6cef6f72a3d45535146496d39036",
     "lib/handrail/bug_reporter/policy.rb": "41b78a19a0841d553e40807b2528c0fa3f0e4d92965cd52605de2486326c8f13",
     "lib/handrail/bug_reporter/release.rb": "e684ea1c31df88b3fe3f07d4cb025209b67dabee4c6c390718cae0b6f7d55d70",
     "lib/handrail/bug_reporter/release_manifest.rb": "a427873529c092fc91dd2654195be8ce9580aac662cb073f61bbec9ab82f7b05",

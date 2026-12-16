@@ -51,6 +51,10 @@ module Handrail
         notification = Notification.preference(read(input, "notification"))
         screenshot = read(input, "screenshot")
         attachment = screenshot.nil? ? {} : normalize_screenshot(screenshot, allow_screenshots)
+        files = read(input, "attachments")
+        unless files.nil? || files == []
+          attachment = attachment.merge("attachments" => normalize_files(files, attachment, allow_screenshots))
+        end
         fields = {}
         CALLER_REPORT_FIELDS.each do |key|
           aliases = [key, FIELD_ALIASES[key]].compact
@@ -146,6 +150,33 @@ module Handrail
       private_class_method :json_value
 
       private
+
+      def normalize_files(files, primary, allowed)
+        invalid = lambda { raise Error.new("invalid_attachment", "Choose up to eight PNG, JPEG or ZIP files, 5 MiB each and 15 MiB total.") }
+        invalid.call unless allowed.equal?(true) && files.is_a?(Array) && files.length <= (primary.empty? ? 8 : 7)
+        total = Base64.strict_decode64(primary.fetch("screenshot_base64", "")).bytesize
+        files.map do |file|
+          invalid.call unless file.is_a?(Hash)
+          if read(file, "mime_type", "mimeType") == "application/zip"
+            name = clean_string(read(file, "filename"))
+            data = read(file, "data")
+            invalid.call unless name && name.length <= 200 && name.downcase.end_with?(".zip") && !(name =~ /[\\\/[:cntrl:]]/)
+            invalid.call unless data.is_a?(String) && data.bytesize.between?(22, 5 * 1024 * 1024) &&
+              data.b.start_with?("PK\x03\x04".b, "PK\x05\x06".b)
+            encoded = Base64.strict_encode64(data)
+            mime = "application/zip"
+          else
+            image = normalize_screenshot(file, allowed)
+            name = image.fetch("screenshot_filename")
+            mime = image.fetch("screenshot_mime_type")
+            encoded = image.fetch("screenshot_base64")
+          end
+          size = Base64.strict_decode64(encoded).bytesize
+          total += size
+          invalid.call if size > 5 * 1024 * 1024 || total > 15 * 1024 * 1024
+          { "filename" => name, "data_url" => "data:#{mime};base64,#{encoded}" }
+        end
+      end
 
       def normalize_screenshot(screenshot, allow_screenshots)
         begin

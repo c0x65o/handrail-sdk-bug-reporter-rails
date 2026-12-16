@@ -331,7 +331,9 @@ Built-in redaction covers sensitive keys, not secrets embedded in arbitrary text
 use trusted `redaction_hooks` for application-specific text redaction. Submission
 prepares one payload/event ID for retries. Ruby transport defaults to one attempt;
 set `max_attempts` in `Configuration` (bounded to 1–3) to opt into retries.
-Ruby attachments use `input[:screenshot]` plus the separate trusted
+Ruby callers can pass up to eight files in `input[:attachments]` (5 MiB each, 15 MiB total). Use screenshot input hashes for PNG and JPEG, or supply a .zip filename, binary `data` and `mime_type: "application/zip"`. A primary screenshot counts toward the eight. All attachments require `allow_screenshots: true`.
+
+Primary screenshots use `input[:screenshot]` plus the separate trusted
 `allow_screenshots: true` keyword; see [payload](docs/payload.md) and
 [screenshot formats](docs/screenshots.md).
 
