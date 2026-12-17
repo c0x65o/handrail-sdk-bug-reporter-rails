@@ -35,8 +35,8 @@ async function browser(t) {
 
 test('immutable HTTPS dependency, installed source, release identity and reproducible standalone asset', async () => {
   const identity = verifyDependency();
-  assert.equal(upstream.commit, 'af5cf39df868b6e72944f01b75093ac3fc4179f3');
-  assert.equal(upstream.version, '0.6.4');
+  assert.equal(upstream.commit, '2888760c8e92dbb086cfc960116a27da17ffc189');
+  assert.equal(upstream.version, '0.6.5');
   assert.equal(await buildAsset(), asset, 'Committed asset must match a fresh build');
   const sandbox = {};
   vm.runInNewContext(asset, sandbox); // No DOM, React, require, timers or fetch.
@@ -126,7 +126,7 @@ test('explicit mount/update/unmount forwards genuine UI options and preserves pr
   assert.equal(host.querySelector('input[placeholder="What is broken?"]').value, 'Initial title');
   assert.equal(host.querySelector('[aria-label="View my bug reports"]'), null);
   assert.equal(host.querySelector('[aria-label="Email me when this bug is fixed"]').checked, true);
-  assert.ok(host.querySelector('[aria-label="Attach screenshot"]'));
+  assert.equal(dialog.querySelector('input[aria-label="Attach screenshots or ZIP files"]').multiple, true);
 
   assert.equal(handle.update({ label: 'Updated', appearance: { themeMode: 'light' }, showHistory: true }), handle);
   await tick();

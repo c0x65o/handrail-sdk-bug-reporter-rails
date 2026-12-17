@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { upstream } from '../../scripts/contract.mjs';
 import { loginAdmin, changeSession } from './workflow_session.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -200,6 +201,8 @@ function submissionContracts(result, expectedImage) {
   assert.equal(body.description, 'Expected checkout to finish.');
   assert.equal(body.platform, 'browser');
   assert.equal(body.reporter_sdk_runtime, 'react');
+  assert.equal(body.reporter_sdk_version, upstream.version);
+  assert.equal(body.reporter_sdk_commit, upstream.commit);
   assert.ok(body.event_id);
   assert.deepEqual(body.reporter_notification, consent);
   assert.deepEqual(Buffer.from(body.screenshot_base64, 'base64'), expectedImage);
@@ -209,24 +212,32 @@ function submissionContracts(result, expectedImage) {
   assert.equal(new URL(subscription[0].url).pathname, `/api/mobile-bug-reports/bugs/${bugId}/subscription`);
   assert.deepEqual(subscription[0].body, { reporter_notification: consent });
   assert.ok(!JSON.stringify(result.calls).includes('intake-not-a-bug-id'));
+  return body;
 }
 
-test('verified report with screenshot and consent opens a test question from thank-you', { timeout: 60_000 }, async t => {
+test('verified report with screenshot, ZIP and consent opens a test question from thank-you', { timeout: 60_000 }, async t => {
   const host = await fixture(t, 'submission');
   await fillReport(host.page);
   // Same journey: a file claiming PNG with invalid bytes must fail before HTTP.
-  await host.page.locator('input[type="file"]').setInputFiles({ name: 'invalid.png', mimeType: 'image/png', buffer: Buffer.from('not a PNG') });
+  const picker = host.page.getByLabel('Attach screenshots or ZIP files', { exact: true });
+  await picker.setInputFiles({ name: 'invalid.png', mimeType: 'image/png', buffer: Buffer.from('not a PNG') });
   await host.page.getByRole('button', { name: 'Send report', exact: true }).click();
   await host.page.getByText('The screenshot must be one PNG or JPEG image no larger than 20 MiB.', { exact: true }).waitFor();
   assert.equal((await host.audit()).filter(row => row.method === 'POST').length, 0);
-  await fillReport(host.page);
+  // Selections append. Remove only the invalid file and preserve the original PNG and form.
+  await host.page.getByRole('button', { name: 'Remove invalid.png' }).click();
+  const zip = 'UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA=='; // Empty ZIP archive.
+  await picker.setInputFiles({ name: 'logs.zip', mimeType: 'application/zip', buffer: Buffer.from(zip, 'base64') });
+  await host.page.getByRole('button', { name: 'Remove logs.zip' }).waitFor();
+  assert.equal((await host.audit()).filter(row => row.method === 'POST').length, 0);
   await submit(host.page);
   await host.page.getByText(/Email updates are enabled/).waitFor();
   await host.page.getByRole('button', { name: 'Check for questions' }).click();
   await host.page.getByText('Which checkout step failed?', { exact: true }).waitFor();
   await host.page.getByText('Answer the test question below').waitFor();
   assert.equal(await host.page.getByRole('button', { name: `View Bug ${bugId}` }).count(), 0);
-  submissionContracts(await host.finish(), await readFile(join(root, 'test/fixtures/screenshots/pixel.png')));
+  const body = submissionContracts(await host.finish(), await readFile(join(root, 'test/fixtures/screenshots/pixel.png')));
+  assert.deepEqual(body.attachments, [{ filename: 'logs.zip', data_url: `data:application/zip;base64,${zip}` }]);
 });
 
 test('subscription failure preserves accepted report and displays warning', { timeout: 60_000 }, async t => {

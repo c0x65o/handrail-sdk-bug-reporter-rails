@@ -101,7 +101,7 @@ RubyGems archive-install test is incompatible with the current public-HTTPS-Git-
 installation contract; do not count its exclusion as a pass.
 
 The dependency and lockfile use public HTTPS Git with full SHA
-`af5cf39df868b6e72944f01b75093ac3fc4179f3` (`v0.6.4`), not a tag dependency.
+`2888760c8e92dbb086cfc960116a27da17ffc189` (`v0.6.5`), not a tag dependency.
 `frontend/upstream.json` records SHA-256 hashes read from that exact reference
 checkout. Before bundling, the build verifies the installed package version,
 embedded release identity, both distributed source maps' original SDK sources,

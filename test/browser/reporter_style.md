@@ -24,7 +24,7 @@ not available to the service.
 
 The reference Git checkout defaults to `../handrail-sdk-bug-reporter-js`.
 Set `HANDRAIL_JS_REFERENCE_REPO` to another existing checkout if necessary. It
-must contain commit `af5cf39df868b6e72944f01b75093ac3fc4179f3`. The fixture reads
+must contain commit `2888760c8e92dbb086cfc960116a27da17ffc189`. The fixture reads
 that commit with `git show`, irrespective of working-tree edits or HEAD, and
 checks every source hash in `frontend/upstream.json`. The direct React reference
 uses the installed public `@handrail/bug-reporter/react` entry after validating

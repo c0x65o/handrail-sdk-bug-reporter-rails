@@ -1,7 +1,7 @@
 {
   "name": "handrail-bug-reporter-rails-assets",
   "private": true,
-  "version": "0.5.7",
+  "version": "0.5.8",
   "scripts": {
     "setup": "node scripts/install.mjs && npm run build",
     "build": "node scripts/build.mjs",
@@ -16,7 +16,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@handrail/bug-reporter": "git+https://github.com/c0x65o/handrail-sdk-bug-reporter-js.git#af5cf39df868b6e72944f01b75093ac3fc4179f3",
+    "@handrail/bug-reporter": "git+https://github.com/c0x65o/handrail-sdk-bug-reporter-js.git#2888760c8e92dbb086cfc960116a27da17ffc189",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },

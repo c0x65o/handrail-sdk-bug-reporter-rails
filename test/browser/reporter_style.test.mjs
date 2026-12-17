@@ -75,7 +75,7 @@ function assertLayout(actual, theme, width, height) {
   }
 }
 
-test('Rails helper/packaged adapter CSS parity with verified JS v0.6.4', async t => {
+test('Rails helper/packaged adapter CSS parity with verified JS v0.6.5', async t => {
   // Optional review evidence from the actual checked UI, never a managed service.
   const output = process.env.STYLE_ARTIFACT_DIR && resolve(process.env.STYLE_ARTIFACT_DIR);
   if (output) {
@@ -190,7 +190,7 @@ test('Rails helper/packaged adapter CSS parity with verified JS v0.6.4', async t
                 const ctx = canvas.getContext('2d'); ctx.fillStyle = '#c83e08'; ctx.fillRect(0, 0, 32, 24);
                 return canvas.toDataURL('image/png').split(',')[1];
               });
-              await page.getByLabel('Attach screenshot', { exact: true }).setInputFiles({
+              await page.getByLabel('Attach screenshots or ZIP files', { exact: true }).setInputFiles({
                 name: 'fixture.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
               const preview = page.getByAltText('Bug report screenshot preview');
               await preview.waitFor({ state: 'visible' });

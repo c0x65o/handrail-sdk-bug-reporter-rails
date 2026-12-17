@@ -52,8 +52,8 @@ The manifest identifies the base commit used to build the snapshot. The private 
 `package.json`; it is independent of the Rails gem release version.
 The local `v0.4.50` tag's `version.rb` declares **0.4.49**; it is not a verified
 matching release and is not recommended here. The gem version is independent of
-the bundled **JS v0.6.4** at
-`af5cf39df868b6e72944f01b75093ac3fc4179f3` in the JS repository.
+the bundled **JS v0.6.5** at
+`2888760c8e92dbb086cfc960116a27da17ffc189` in the JS repository.
 
 The original parity baseline was **JS v0.4.49**, `refs/tags/v0.4.49`, at
 `96b293248611594c388d0fab3af63b1b2d1aae5c`, recorded in `frontend/upstream.json`
@@ -62,7 +62,7 @@ at Rails commit `a6f83605c217f37ac0caa4afa982379206f6288f`. The
 Ruby normalization with that fixed JS server-entry baseline; it does not verify
 the current browser bundle. Rails commit `bb1a4f86bb48f63e5a2ade43a1565c4625c58334`
 upgraded the bundle to JS v0.4.50. The [current release manifest](release-manifest.json)
-and [upstream identity](frontend/upstream.json) record JS v0.6.4. Verified reporters
+and [upstream identity](frontend/upstream.json) record JS v0.6.5. Verified reporters
 can open questions from the thank-you screen. If verification fails, the dialog
 explains why the saved report cannot receive questions.
 
@@ -227,8 +227,12 @@ and the host's normal asset build. Without an asset pipeline, serve the
 by `javascript_include_tag`. No importmap or Webpacker migration is required.
 
 Screenshots require explicit opt-in (`allow_screenshots: true` for the helper,
-`allowScreenshots: true` for browser config). Attachments are one PNG or JPEG,
-up to 20 MiB. For previews, allow `data:` and `blob:` in CSP `img-src`, for example
+`allowScreenshots: true` for browser config). A single PNG or JPEG can be up to
+20 MiB. The packaged dialog appends selections and lets you remove individual
+files. For batches, use up to eight PNG, JPEG or ZIP files, 5 MiB each and
+15 MiB total. A ZIP is limited to 5 MiB even on its own. The first image is
+the primary screenshot unless one was supplied explicitly. It counts toward
+the eight files. For previews, allow `data:` and `blob:` in CSP `img-src`, for example
 `img-src 'self' data: blob:`. Also allow the served asset and local connection
 origin. The [workflow fixture's CSP](test/fixtures/workflow/config/application.rb)
 uses `script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'`
@@ -456,8 +460,8 @@ sign-out, account/environment/tenant switch to discard state and pending reads.
 Do not pass session credentials as this key. This sharing is bounded to a
 Handrail project and environment/source, not subtenants within that source.
 
-The browser bundle uses Bug JS **0.6.4** from public HTTPS Git commit
-`af5cf39df868b6e72944f01b75093ac3fc4179f3`, with matching lockfile and
+The browser bundle uses Bug JS **0.6.5** from public HTTPS Git commit
+`2888760c8e92dbb086cfc960116a27da17ffc189`, with matching lockfile and
 `frontend/upstream.json` source hashes. It displays Mine and conditional All
 users, refreshes policy for shared reads, clears stale results on revocation or
 session changes, and hides other users' archive/restore actions. Attachments

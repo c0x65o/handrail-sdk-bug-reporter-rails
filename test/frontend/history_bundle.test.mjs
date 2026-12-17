@@ -104,14 +104,20 @@ test('real Rails asset: closed report receipt promises no pending fix or release
     transport: 'same-origin', apiBaseUrl: '/feedback/api/mobile-bug-reports',
     projectId: 'history-fixture', environment: 'dev',
     fetch: async (input, init) => {
-      requests.push({ path: input, method: init.method });
-      assert.equal(new URL(input, 'https://fixture.invalid').pathname, '/feedback/api/mobile-bug-reports/mine');
+      const path = new URL(input, 'https://fixture.invalid').pathname;
+      requests.push([init.method, path]);
       return new Response(JSON.stringify({ contract_version: 'v1', bugs: [bug],
         pagination: { limit: 20, has_more: false, next_cursor: null } }),
       { headers: { 'content-type': 'application/json' } });
     }
   } });
-  await f.open();
+  // Wait for the preload to finish before switching tabs to test reuse of the list.
+  await f.click('Open feedback');
+  const loaded = '[data-handrail-bug-view-switch="history"] [aria-label="1 total"]';
+  for (let i = 0; i < 50 && !f.w.document.querySelector(loaded); i++) await tick();
+  assert.ok(f.w.document.querySelector(loaded), 'closed report was preloaded');
+  f.w.document.querySelector('[data-handrail-bug-view-switch="history"]').click();
+  await tick();
   f.w.document.querySelector('[aria-label="View Cancelled checkout report"]').click();
   await tick();
   const receipt = f.w.document.querySelector('[data-handrail-bug-resolution-receipt]');
@@ -121,8 +127,7 @@ test('real Rails asset: closed report receipt promises no pending fix or release
   assert.match(receipt.textContent, /No further automated work is planned/);
   assert.match(receipt.textContent, /None recorded/);
   assert.doesNotMatch(f.text(), /Paused|Pending|Team review|as this report progresses/);
-  assert.equal(requests.length, 1);
-  assert.equal(requests[0].method, 'GET');
+  assert.deepEqual(requests, [['GET', '/feedback/api/mobile-bug-reports/mine']]);
 });
 
 

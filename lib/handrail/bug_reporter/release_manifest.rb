@@ -13,9 +13,9 @@ module Handrail
       SHA256 = /\A[0-9a-f]{64}\z/
       VERSION = /\A(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:\.[a-zA-Z0-9]+)*\z/
       JS_BASELINE = {
-        "package" => "@handrail/bug-reporter", "version" => "0.6.4",
-        "ref" => "commit:af5cf39df868b6e72944f01b75093ac3fc4179f3",
-        "commit" => "af5cf39df868b6e72944f01b75093ac3fc4179f3"
+        "package" => "@handrail/bug-reporter", "version" => "0.6.5",
+        "ref" => "commit:2888760c8e92dbb086cfc960116a27da17ffc189",
+        "commit" => "2888760c8e92dbb086cfc960116a27da17ffc189"
       }.freeze
       SOURCE_FILES = %w[handrail-bug-reporter.gemspec frontend/upstream.json
         frontend/entry.jsx frontend/rails_adapter.js package.json package-lock.json
